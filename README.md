@@ -52,3 +52,36 @@ For the best experience configure VS Code to format on save. Click `ctrl/cmd + s
     "editor.formatOnSave": true
 },
 ```
+
+## Node.js Version
+
+This project requires **Node.js 24 or newer** (pinned in `.node-version`) to run Next.js and Vitest.
+
+### Setup with `fnm`
+
+1. Install [fnm](https://github.com):
+   - **macOS:** `brew install fnm`
+   - **Windows:** `winget install Schniz.fnm`
+2. Enable automatic version switching in your shell config (then restart your terminal):
+   - **macOS (`~/.zshrc`):**
+     ```bash
+     eval "$(fnm env --use-on-cd)"
+     ```
+   - **Windows PowerShell (`$PROFILE`):**
+     ```powershell
+     fnm env --use-on-cd | Out-String | Invoke-Expression
+     ```
+   - **Windows Git Bash (`~/.bashrc`, sourced from `~/.bash_profile`):**
+     ```bash
+     FNM_PATH="$HOME/AppData/Local/Microsoft/WinGet/Packages/Schniz.fnm_Microsoft.Winget.Source_8wekyb3d8bbwe"
+     [ -d "$FNM_PATH" ] && export PATH="$FNM_PATH:$PATH"
+     eval "$(fnm env --use-on-cd --shell bash)"
+     ```
+3. Install and activate the pinned version from the project root:
+   ```bash
+   fnm install
+   fnm use
+   node --version
+   ```
+
+> **Windows note:** If `fnm` reports a symlink permission error (`os error 5`), enable **Developer Mode** in **Settings → System → For developers**.
