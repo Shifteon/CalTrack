@@ -1,32 +1,72 @@
 import { Card, Dropdown, Button, Label } from "@heroui/react";
+import { useRef, useState } from "react";
+
+interface meal {
+  id: string;
+  name: string;
+}
 
 export default function MealCard({
-  name,
+  meal,
+  setName,
   handleDelete,
 }: {
-  name: string;
-  handleDelete: (name: string) => void;
+  meal: meal;
+  handleDelete: (id: string) => void;
+  setName: (id: string, name: string) => void;
 }) {
+  const [editMode, setEditMode] = useState<boolean>(false);
+  const nameInput = useRef<HTMLInputElement>(null);
+  const [tempName, setTempName] = useState<string>("");
+
+  const handleRename = () => {
+    requestAnimationFrame(() => {
+      nameInput.current?.focus();
+    });
+    setEditMode(true);
+    setTempName(meal.name);
+  };
+
   return (
-    <Card key={name} className="my-5">
+    <Card className="my-5">
       <div className="flex w-full justify-between">
-        {name}
-        <Dropdown>
-          <Button>|||</Button>
-          <Dropdown.Popover>
-            <Dropdown.Menu>
-              <Dropdown.Item>
-                <Label>Rename</Label>
-              </Dropdown.Item>
-              <Dropdown.Item
-                variant="danger"
-                onClick={() => handleDelete(name)}
-              >
-                <Label>Delete</Label>
-              </Dropdown.Item>
-            </Dropdown.Menu>
-          </Dropdown.Popover>
-        </Dropdown>
+        <input
+          value={meal.name}
+          onChange={(e) => setName(meal.id, e.target.value)}
+          className={!editMode ? "pointer-events-none" : ""}
+          ref={nameInput}
+        />
+        {editMode ? (
+          <div>
+            <Button onClick={() => setEditMode(false)}>Save</Button>
+            <Button
+              variant="danger-soft"
+              onClick={() => {
+                setEditMode(false);
+                setName(meal.id, tempName);
+              }}
+            >
+              x
+            </Button>
+          </div>
+        ) : (
+          <Dropdown>
+            <Button variant="ghost">|||</Button>
+            <Dropdown.Popover>
+              <Dropdown.Menu>
+                <Dropdown.Item onClick={handleRename}>
+                  <Label>Rename</Label>
+                </Dropdown.Item>
+                <Dropdown.Item
+                  variant="danger"
+                  onClick={() => handleDelete(meal.id)}
+                >
+                  <Label>Delete</Label>
+                </Dropdown.Item>
+              </Dropdown.Menu>
+            </Dropdown.Popover>
+          </Dropdown>
+        )}
       </div>
     </Card>
   );
