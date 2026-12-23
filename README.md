@@ -107,3 +107,26 @@ npx supabase status
 ```bash
 npx supabase stop
 ```
+
+### Database Migrations
+
+Drizzle Kit owns running migrations,
+do not mix with supabase migration up against the same database
+
+1. Create/update the .env.local file to contain the correct
+   credentials in the format of .env.example.
+
+2. Edit the schema in src/app/schema.ts.
+
+3. Generate the database migration SQL:
+
+   ```bash
+   npm run db:generate
+   ```
+
+4. Review the generated SQL.
+
+5. Migrate the generated SQL to the Database:
+   ```bash
+   npm run db:migrate
+   ```
