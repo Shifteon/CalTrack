@@ -1,17 +1,13 @@
+import { Meal } from "@/app/types/database";
 import { Card, Dropdown, Button, Label } from "@heroui/react";
 import { useRef, useState } from "react";
-
-interface meal {
-  id: string;
-  name: string;
-}
 
 export default function MealCard({
   meal,
   setName,
   handleDelete,
 }: {
-  meal: meal;
+  meal: Meal;
   handleDelete: (id: string) => void;
   setName: (id: string, name: string) => void;
 }) {
@@ -25,6 +21,10 @@ export default function MealCard({
     });
     setEditMode(true);
     setTempName(meal.name);
+  };
+
+  const updateMeals = () => {
+    
   };
 
   return (
