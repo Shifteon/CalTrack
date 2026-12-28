@@ -85,3 +85,48 @@ This project requires **Node.js 24 or newer** (pinned in `.node-version`) to run
    ```
 
 > **Windows note:** If `fnm` reports a symlink permission error (`os error 5`), enable **Developer Mode** in **Settings → System → For developers**.
+
+### Running Supabase CLI
+
+1. Prerequisites:
+   must have a local container runtime installed, Docker Desktop on Windows/Linux, or OrbStack/Docker on macOS.
+2. Run the local Supabase Studio
+
+```bash
+npx supabase start
+```
+
+3. Check Supabase status and local information
+
+```bash
+npx supabase status
+```
+
+4. Stop the local Supabase
+
+```bash
+npx supabase stop
+```
+
+### Database Migrations
+
+Drizzle Kit owns running migrations,
+do not mix with supabase migration up against the same database
+
+1. Create/update the .env.local file to contain the correct
+   credentials in the format of .env.example.
+
+2. Edit the schema in src/app/schema.ts.
+
+3. Generate the database migration SQL:
+
+   ```bash
+   npm run db:generate
+   ```
+
+4. Review the generated SQL.
+
+5. Migrate the generated SQL to the Database:
+   ```bash
+   npm run db:migrate
+   ```
